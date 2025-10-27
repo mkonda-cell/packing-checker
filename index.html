@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旅の持ち物チェッカー</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🧳 旅の持ち物チェッカー</h1>
+    <div class="toolbar">
+      <label class="template-picker">
+        テンプレート：
+        <select id="templateSelect" aria-label="テンプレートを選択">
+          <option value="domestic">国内旅行</option>
+          <option value="international">海外旅行</option>
+          <option value="hiking">登山・アウトドア</option>
+          <option value="business">出張</option>
+          <option value="blank">空のリスト</option>
+        </select>
+      </label>
+      <button id="applyTemplateBtn" class="secondary" title="選んだテンプレートで新しいリストを作成">新規作成</button>
+      <div class="divider"></div>
+      <input id="searchBox" type="search" placeholder="検索（例: 充電 / パスポート）" aria-label="持ち物を検索">
+      <button id="resetChecksBtn" class="secondary" title="チェックのみリセット">チェックを外す</button>
+      <div class="divider"></div>
+      <button id="exportBtn" title="JSONを書き出し">エクスポート</button>
+      <label for="importInput" class="import-label" title="JSONを読み込み">
+        インポート<input id="importInput" type="file" accept="application/json">
+      </label>
+      <button id="clearAllBtn" class="danger" title="すべて削除（元に戻せません）">全消去</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="add-form">
+      <h2>項目を追加</h2>
+      <div class="add-row">
+        <input id="newItemName" type="text" placeholder="例: 歯ブラシ" aria-label="項目名">
+        <select id="newItemSection" aria-label="セクション">
+          <option value="書類">書類</option>
+          <option value="衣類">衣類</option>
+          <option value="洗面・衛生">洗面・衛生</option>
+          <option value="電子機器">電子機器</option>
+          <option value="薬・健康">薬・健康</option>
+          <option value="その他">その他</option>
+        </select>
+        <label class="qty">
+          数量
+          <input id="newItemQty" type="number" min="1" value="1" aria-label="数量">
+        </label>
+        <button id="addItemBtn">追加</button>
+      </div>
+      <p class="hint">リストは自動保存されます（このブラウザ限定）。JSONでバックアップ・共有できます。</p>
+    </section>
+
+    <section id="summary" class="summary">
+      <span id="summaryCount">0 / 0</span> チェック済み
+    </section>
+
+    <section id="listContainer" class="list-container" aria-live="polite">
+      <!-- Items will be injected here -->
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© 2025 旅の持ち物チェッカー — GitHub Pages 用シンプルアプリ</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
